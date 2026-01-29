@@ -75,10 +75,10 @@ config.background = {
 }
 
 -- Window padding will be set dynamically based on pane count
--- Default padding for single pane
+-- Default padding for single pane (centered with equal left/right margins)
 local single_pane_padding = {
   left = '384px',
-  right = '16px',
+  right = '384px',
   top = '16px',
   bottom = '16px',
 }
@@ -177,32 +177,35 @@ wezterm.on('update-status', function(window, pane)
 end)
 
 -- ========================================
--- Key Bindings (matching Windows Terminal)
+-- Key Bindings
 -- ========================================
+-- Leader key (like tmux)
+config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
+
 config.keys = {
   -- Copy/Paste: Using default Ctrl+Shift+C/V to avoid conflict with Ctrl+C interrupt
 
   -- Tab management
   { key = 't', mods = 'CTRL', action = wezterm.action.SpawnTab 'CurrentPaneDomain' },
-  { key = 'n', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(1) },
-  { key = 'b', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(-1) },
+  { key = 'j', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(-1) }, -- Previous tab (left)
+  { key = 'k', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(1) },  -- Next tab (right)
   { key = 'w', mods = 'CTRL', action = wezterm.action.CloseCurrentPane { confirm = false } },
 
   -- Pane splitting
   { key = 'd', mods = 'CTRL', action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' } },
   { key = 'r', mods = 'CTRL', action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' } },
 
-  -- Pane navigation (vim-style)
-  { key = 'h', mods = 'CTRL', action = wezterm.action.ActivatePaneDirection 'Left' },
-  { key = 'j', mods = 'CTRL', action = wezterm.action.ActivatePaneDirection 'Down' },
-  { key = 'k', mods = 'CTRL', action = wezterm.action.ActivatePaneDirection 'Up' },
-  { key = 'l', mods = 'CTRL', action = wezterm.action.ActivatePaneDirection 'Right' },
+  -- Pane navigation with Leader (Ctrl+A then h/j/k/l)
+  { key = 'h', mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Left' },
+  { key = 'j', mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Down' },
+  { key = 'k', mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Up' },
+  { key = 'l', mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Right' },
 
-  -- Pane resizing (vim-style)
-  { key = 'h', mods = 'CTRL|SHIFT', action = wezterm.action.AdjustPaneSize { 'Left', 5 } },
-  { key = 'j', mods = 'CTRL|SHIFT', action = wezterm.action.AdjustPaneSize { 'Down', 5 } },
-  { key = 'k', mods = 'CTRL|SHIFT', action = wezterm.action.AdjustPaneSize { 'Up', 5 } },
-  { key = 'l', mods = 'CTRL|SHIFT', action = wezterm.action.AdjustPaneSize { 'Right', 5 } },
+  -- Pane resizing with Leader+Shift (Ctrl+A then Shift+h/j/k/l)
+  { key = 'H', mods = 'LEADER|SHIFT', action = wezterm.action.AdjustPaneSize { 'Left', 5 } },
+  { key = 'J', mods = 'LEADER|SHIFT', action = wezterm.action.AdjustPaneSize { 'Down', 5 } },
+  { key = 'K', mods = 'LEADER|SHIFT', action = wezterm.action.AdjustPaneSize { 'Up', 5 } },
+  { key = 'L', mods = 'LEADER|SHIFT', action = wezterm.action.AdjustPaneSize { 'Right', 5 } },
 
   -- Command palette
   { key = 'p', mods = 'CTRL', action = wezterm.action.ActivateCommandPalette },
